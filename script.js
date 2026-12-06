@@ -22,5 +22,26 @@ document.addEventListener('DOMContentLoaded',()=>{
   const updateDots=()=>{if(innerWidth>680)return;const cardWidth=projectCards[0]?.getBoundingClientRect().width||1;const active=Math.min(dots.length-1,Math.max(0,Math.round(projectList.scrollLeft/cardWidth)));dots.forEach((dot,index)=>dot.classList.toggle('active',index===active))};
   projectList.addEventListener('scroll',updateDots,{passive:true});
   dots.forEach((dot,index)=>{dot.setAttribute('role','button');dot.setAttribute('aria-label',`Show project ${index+1}`);dot.tabIndex=0;const move=()=>projectCards[index].scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest',inline:'start'});dot.addEventListener('click',move);dot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move()}})});
+  const resumeButton=document.querySelector('a[download]');
+  if(resumeButton){
+    const originalContent=resumeButton.innerHTML;
+    resumeButton.addEventListener('click',()=>{
+      if(resumeButton.classList.contains('downloading')) return;
+      resumeButton.classList.add('downloading');
+      resumeButton.setAttribute('aria-label','Downloading resume');
+      resumeButton.innerHTML='<i class="fa-solid fa-spinner" aria-hidden="true"></i><span>Downloading...</span>';
+      setTimeout(()=>{
+        resumeButton.classList.remove('downloading');
+        resumeButton.classList.add('downloaded');
+        resumeButton.setAttribute('aria-label','Resume download started');
+        resumeButton.innerHTML='<i class="fa-solid fa-check" aria-hidden="true"></i><span>Downloaded</span>';
+      },900);
+      setTimeout(()=>{
+        resumeButton.classList.remove('downloaded');
+        resumeButton.removeAttribute('aria-label');
+        resumeButton.innerHTML=originalContent;
+      },3200);
+    });
+  }
   document.querySelector('#year').textContent='2027';
 });
