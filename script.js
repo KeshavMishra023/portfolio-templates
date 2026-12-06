@@ -1,64 +1,26 @@
-// JavaScript to toggle the menu
+document.addEventListener('DOMContentLoaded',()=>{
+  const menu=document.querySelector('#menu');
+  const toggle=document.querySelector('.menu-btn');
+  const icon=toggle.querySelector('i');
+  const links=[...document.querySelectorAll('nav li a')];
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const setMenu=open=>{menu.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');icon.className=open?'fa-solid fa-xmark':'fa-solid fa-bars'};
+  toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+  links.forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
-document.addEventListener('DOMContentLoaded', function () {
-    const menu = document.querySelector('.menu');
-    const menuBtn = document.querySelector('.menu-btn');
-    const menuBtn2 = document.querySelector('.menu-btn-2');
-    const themeToggle = document.querySelector('.theme-toggle');
-    const themeIcon = themeToggle.querySelector('i');
+  const targets=document.querySelectorAll('.reveal,.stagger>*');
+  if(reduced||!('IntersectionObserver'in window)) targets.forEach(x=>x.classList.add('visible'));
+  else{const io=new IntersectionObserver((entries,o)=>entries.forEach(e=>{if(!e.isIntersecting)return;const siblings=e.target.parentElement.classList.contains('stagger')?[...e.target.parentElement.children]:[];e.target.style.transitionDelay=`${Math.max(0,siblings.indexOf(e.target))*70}ms`;e.target.classList.add('visible');o.unobserve(e.target)}),{threshold:.12,rootMargin:'0px 0px -35px'});targets.forEach(x=>io.observe(x))}
 
-    function setTheme(theme) {
-        const isLight = theme === 'light';
-        document.body.classList.toggle('light-theme', isLight);
-        themeIcon.className = isLight ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-        themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
-        localStorage.setItem('portfolio-theme', theme);
-    }
+  const sectionObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash===`#${e.target.id}`))}),{rootMargin:'-35% 0px -55%'});
+  document.querySelectorAll('main section[id]').forEach(s=>sectionObserver.observe(s));
 
-    setTheme(localStorage.getItem('portfolio-theme') || 'dark');
-
-    themeToggle.addEventListener('click', function () {
-        setTheme(document.body.classList.contains('light-theme') ? 'dark' : 'light');
-    });
-
-    menuBtn.addEventListener('click', function () {
-        menu.classList.toggle('active');
-        menuBtn.classList.add('hidden'); // Hide menu button
-        menuBtn2.classList.remove('hidden'); // Show close button
-    });
-
-    menuBtn2.addEventListener('click', function () {
-        menu.classList.toggle('active');
-        menuBtn2.classList.add('hidden'); // Hide close button
-        menuBtn.classList.remove('hidden'); // Show menu button
-    });
+  const projectList=document.querySelector('.project-list');
+  const projectCards=[...document.querySelectorAll('.project-list article')];
+  const dots=[...document.querySelectorAll('.dots i')];
+  const updateDots=()=>{if(innerWidth>680)return;const cardWidth=projectCards[0]?.getBoundingClientRect().width||1;const active=Math.min(dots.length-1,Math.max(0,Math.round(projectList.scrollLeft/cardWidth)));dots.forEach((dot,index)=>dot.classList.toggle('active',index===active))};
+  projectList.addEventListener('scroll',updateDots,{passive:true});
+  dots.forEach((dot,index)=>{dot.setAttribute('role','button');dot.setAttribute('aria-label',`Show project ${index+1}`);dot.tabIndex=0;const move=()=>projectCards[index].scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest',inline:'start'});dot.addEventListener('click',move);dot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move()}})});
+  document.querySelector('#year').textContent=new Date().getFullYear();
 });
-
-// Animation
-
-const sr = ScrollReveal({
-    distance: '65px',
-    duration: 1500,
-    delay: 200,
-    reset: false
-});
-
-// home section
-sr.reveal('.main-content', { delay: 50, origin: 'top' });
-sr.reveal('.content-image', { delay: 50, origin: 'top' });
-
-// about section
-sr.reveal('.title', { delay: 50, origin: 'top' });
-sr.reveal('.box-wrap', { delay: 50, origin: 'left' });
-
-// skills section
-sr.reveal('.topic1', { delay: 50, origin: 'right' });
-sr.reveal('.tool', { delay: 50, origin: 'left' });
-sr.reveal('.topic2', { delay: 50, origin: 'right' });
-sr.reveal('.tech', { delay: 50, origin: 'left' });
-
-// projects section
-sr.reveal('.project-box-wrap', { delay: 50, origin: 'left' });
-
-// contact section
-sr.reveal('.container', { delay: 50, origin: 'left' });
