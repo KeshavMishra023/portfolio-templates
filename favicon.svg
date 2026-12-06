@@ -1,5 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#14181f"/>
-  <circle cx="64" cy="64" r="46" fill="#21242c" stroke="#3a90f8" stroke-width="6"/>
-  <text x="64" y="76" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700">KM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Keshav Mishra developer logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15101f"/>
+      <stop offset="1" stop-color="#060608"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b45cff"/>
+      <stop offset="1" stop-color="#7437f4"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="25" fill="none" stroke="#8f42f5" stroke-opacity=".45" stroke-width="4"/>
+  <path d="M45 40 19 64l26 24" fill="none" stroke="url(#purple)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m83 40 26 24-26 24" fill="none" stroke="url(#purple)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m72 28-17 72" fill="none" stroke="#f0e5ff" stroke-width="10" stroke-linecap="round"/>
 </svg>
